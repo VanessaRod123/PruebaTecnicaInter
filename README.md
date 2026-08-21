@@ -118,3 +118,10 @@ npm run dev
 | `GET` | `/api/estudiantes/{id}/companeros` | **Obtiene únicamente los nombres de los compañeros por cada materia** |
 | `GET` | `/api/materias` | Obtiene el catálogo de las 10 materias y sus docentes |
 | `GET` | `/api/profesores` | Obtiene los 5 profesores y sus materias asignadas |
+
+
+## Base de Datos (SQL Server 2022)
+
+1. Ejecutar el script `database/create_database.sql` en SQL Server Management Studio (SSMS) o Azure Data Studio para crear la base de datos `PruebaTecnicaInterDb`.
+2. Configurar la cadena de conexión en `backend/src/Infrastructure.API/appsettings.json`.
+3. Al iniciar el backend por primera vez (`dotnet run`), **Entity Framework Core creará automáticamente las tablas** y ejecutará el sembrado de datos inicial (5 profesores y 10 materias de 3 créditos cada una).

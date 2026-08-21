@@ -7,7 +7,7 @@ public class RespuestaApi<T>
     public T? Datos { get; set; }
     public List<string> Errores { get; set; } = new();
 
-    public static RespuestaApi<T> Correcto(T datos, string mensaje = "Operación exitosa")
+    public static RespuestaApi<T> Ok(T? datos, string mensaje = "Operación exitosa")
     {
         return new RespuestaApi<T>
         {
@@ -17,13 +17,17 @@ public class RespuestaApi<T>
         };
     }
 
-    public static RespuestaApi<T> Fallido(string mensaje, List<string>? errores = null)
+    public static RespuestaApi<T> Correcto(T? datos, string mensaje = "Operación exitosa") => Ok(datos, mensaje);
+
+    public static RespuestaApi<T> Fallo(string mensaje, IEnumerable<string>? errores = null)
     {
         return new RespuestaApi<T>
         {
             Exito = false,
             Mensaje = mensaje,
-            Errores = errores ?? new List<string> { mensaje }
+            Errores = errores?.ToList() ?? new List<string> { mensaje }
         };
     }
+
+    public static RespuestaApi<T> Fallido(string mensaje, List<string>? errores = null) => Fallo(mensaje, errores);
 }

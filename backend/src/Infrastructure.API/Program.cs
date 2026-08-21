@@ -1,3 +1,4 @@
+using Microsoft.OpenApi.Models;
 using PruebaTecnicaInter.Infrastructure.API.Extensiones;
 using PruebaTecnicaInter.Infrastructure.API.Middlewares;
 using PruebaTecnicaInter.Infrastructure.Contexto;
